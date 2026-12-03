@@ -179,7 +179,7 @@ export function ProjectModal({ project, onClose }) {
             </div>
           </div>
 
-          {(project.links.playStore || project.links.appStore || project.links.github) && (
+          {(project.links.playStore || project.links.playStoreSecondary || project.links.appStore || project.links.github) && (
             <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
               {project.links.playStore && (
                 <a
@@ -188,7 +188,22 @@ export function ProjectModal({ project, onClose }) {
                   rel="noopener noreferrer"
                   className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors"
                 >
-                  View on Google Play
+                  {project.links.playStoreLabel
+                    ? `${project.links.playStoreLabel} (Google Play)`
+                    : 'View on Google Play'}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
+              {project.links.playStoreSecondary && (
+                <a
+                  href={project.links.playStoreSecondary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-colors"
+                >
+                  {project.links.playStoreSecondaryLabel
+                    ? `${project.links.playStoreSecondaryLabel} (Google Play)`
+                    : 'Merchant App (Google Play)'}
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}

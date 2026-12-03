@@ -54,7 +54,10 @@ export const projects = [
     ],
     technologies: ['Flutter', 'Firebase', 'REST APIs', 'Provider', 'Multilingual'],
     links: {
-      playStore: null,
+      playStore: 'https://play.google.com/store/apps/details?id=com.belocal.fundacioprivadabarcelonacomerc&hl=en_IN',
+      playStoreLabel: 'Tourist App',
+      playStoreSecondary: 'https://play.google.com/store/apps/details?id=com.belocal.fundacioprivadabarcelonacomerc.comercio&hl=en_IN',
+      playStoreSecondaryLabel: 'Merchant App',
       appStore: null,
       github: null,
     },

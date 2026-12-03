@@ -102,17 +102,30 @@ export function ProjectsSection() {
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
 
-                  {project.links.playStore && (
-                    <a
-                      href={project.links.playStore}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg bg-zinc-800/80 border border-white/10 transition-colors"
-                    >
-                      Play Store
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.links.playStore && (
+                      <a
+                        href={project.links.playStore}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg bg-zinc-800/80 border border-white/10 transition-colors"
+                      >
+                        {project.links.playStoreLabel || 'Play Store'}
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.links.playStoreSecondary && (
+                      <a
+                        href={project.links.playStoreSecondary}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg bg-zinc-800/80 border border-white/10 transition-colors"
+                      >
+                        {project.links.playStoreSecondaryLabel || 'Merchant App'}
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.article>
