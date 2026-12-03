@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { profile } from '../data/profile';
 
@@ -14,6 +14,7 @@ const navLinks = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -21,8 +22,35 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+    };
+  }, [menuOpen]);
+
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled
           ? 'bg-zinc-950/90 backdrop-blur-md border-b border-white/10'
@@ -39,12 +67,10 @@ export function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a
           href="#top"
-          className="text-base sm:text-lg font-semibold tracking-tight text-zinc-50 flex items-center gap-2"
+          className="min-h-[44px] text-base sm:text-lg font-semibold tracking-tight text-zinc-50 flex items-center gap-2"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-violet-500 to-blue-500" aria-hidden="true" />
-          <span>
-            {profile.name}
-          </span>
+          <span>{profile.name}</span>
         </a>
 
         {/* Desktop Nav */}
@@ -84,7 +110,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
+          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -103,7 +129,7 @@ export function Navbar() {
                 <a
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
+                  className="min-h-[44px] flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
                 >
                   {item.label}
                 </a>
@@ -115,7 +141,7 @@ export function Navbar() {
               href={profile.resumePath}
               download="Soham-Kolhe-Resume.pdf"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 border border-white/10 hover:bg-white/5 transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 border border-white/10 hover:bg-white/5 transition-colors"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               Download Resume
@@ -123,7 +149,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors"
             >
               Hire Me
             </a>

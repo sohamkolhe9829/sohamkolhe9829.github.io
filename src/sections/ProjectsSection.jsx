@@ -38,6 +38,8 @@ export function ProjectsSection() {
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    width="600"
+                    height="450"
                     loading="lazy"
                     className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                   />
@@ -94,7 +96,7 @@ export function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-400 hover:text-violet-300 transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-violet-400 hover:text-violet-300 transition-colors cursor-pointer"
                   >
                     Read Case Study
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -105,7 +107,7 @@ export function ProjectsSection() {
                       href={project.links.playStore}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white px-3 py-1.5 rounded-lg bg-zinc-800/80 border border-white/10 transition-colors"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg bg-zinc-800/80 border border-white/10 transition-colors"
                     >
                       Play Store
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -132,7 +134,7 @@ export function ProjectsSection() {
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
               aria-expanded={showAll}
-              className="self-start sm:self-auto px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 transition-colors cursor-pointer"
+              className="min-h-[44px] self-start sm:self-auto px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 transition-colors cursor-pointer"
             >
               {showAll ? 'Hide Additional Projects' : `Show All (${additionalProjects.length})`}
             </button>
@@ -151,6 +153,8 @@ export function ProjectsSection() {
                         <img
                           src={project.image}
                           alt={project.imageAlt}
+                          width="400"
+                          height="300"
                           loading="lazy"
                           className="w-full h-full object-cover"
                         />

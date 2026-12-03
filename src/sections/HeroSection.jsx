@@ -58,13 +58,13 @@ export function HeroSection() {
                 {profile.location}
               </span>
               <span className="text-zinc-700" aria-hidden="true">•</span>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-1 sm:gap-2">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+                  className="min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
                   <Github className="w-4 h-4" aria-hidden="true" />
                   <span>GitHub</span>
@@ -74,7 +74,7 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+                  className="min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
                   <Linkedin className="w-4 h-4" aria-hidden="true" />
                   <span>LinkedIn</span>
@@ -82,7 +82,7 @@ export function HeroSection() {
                 <a
                   href={`mailto:${profile.email}`}
                   aria-label="Send email"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+                  className="min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Email</span>

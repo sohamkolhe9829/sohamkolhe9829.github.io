@@ -14,13 +14,13 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-2">
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
           >
             <Github className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -29,14 +29,14 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
           >
             <Linkedin className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
           </a>

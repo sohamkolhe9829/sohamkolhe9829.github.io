@@ -1,18 +1,48 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X, ExternalLink, CheckCircle2, Smartphone } from 'lucide-react';
 
 export function ProjectModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
   useEffect(() => {
     if (!project) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     document.addEventListener('keydown', handleKeyDown);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -27,7 +57,8 @@ export function ProjectModal({ project, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-white/10 shadow-2xl"
+        ref={dialogRef}
+        className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-zinc-900 border border-white/10 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-zinc-900/95 backdrop-blur-md border-b border-white/10">
@@ -40,10 +71,11 @@ export function ProjectModal({ project, onClose }) {
             </h3>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close case study"
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -56,6 +88,8 @@ export function ProjectModal({ project, onClose }) {
                 <img
                   src={project.image}
                   alt={project.imageAlt}
+                  width="400"
+                  height="500"
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -64,7 +98,7 @@ export function ProjectModal({ project, onClose }) {
                     <Smartphone className="w-6 h-6" aria-hidden="true" />
                   </div>
                   <p className="text-sm font-medium text-zinc-200">{project.title}</p>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-400">
                     Production mobile preview pending visual asset
                   </p>
                 </div>
@@ -152,7 +186,7 @@ export function ProjectModal({ project, onClose }) {
                   href={project.links.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors"
                 >
                   View on Google Play
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -163,7 +197,7 @@ export function ProjectModal({ project, onClose }) {
                   href={project.links.appStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-colors"
                 >
                   View on App Store
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -174,7 +208,7 @@ export function ProjectModal({ project, onClose }) {
                   href={project.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-colors"
                 >
                   Source Repository
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
